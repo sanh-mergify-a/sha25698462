@@ -1,0 +1,16 @@
+merge_protections_settings:
+  auto_merge_conditions:
+    - title ~= ^docs
+merge_protections:
+  - name: docs only
+    if:
+      - title ~= ^docs
+    success_conditions:
+      - -files ~= ^(?!docs/)
+      - check-success != never
+queue_rules:
+  - name: default
+    queue_conditions:
+      - or:
+          - label = go
+          - title ~= ^docs
